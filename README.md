@@ -47,6 +47,15 @@ regressor, nuisance regressors), and the onsets and durations (s) of the blocks 
 - `conditionsrtLH/`: first-level DCMs of the model with a single driving input per condition (attention to PEF,
   semantic to LaP, combined to aINS), estimated on the same time series and used for the model comparison.
 
+### `code/` — group-level DCM statistics
+
+`dcmStatistics.m` (MATLAB, SPM25) recomputes with SPM functions, from the files of `dcm/`, the statistics of the
+connectivity analysis reported in the paper: probability of each driving input (Bayesian model reduction over the
+128 combinations of inputs of the full model, `spm_dcm_peb_bmc`), comparison of the full model with the
+single-input model (fixed and random effects, `spm_dcm_bmc`), and posterior probability that the modulation of a
+connection is greater in the combined than in the single condition, or vice versa (Bayesian contrasts, as in
+`spm_dcm_review`).
+
 ## Software
 
 fMRIPrep and XCP-D for preprocessing; GLM and DCM estimation with SPM25 (r25.01.02).
